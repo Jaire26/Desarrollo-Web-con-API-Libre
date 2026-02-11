@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Detalle del Color</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <h1>Detalle</h1>
+
+  <div id="contenedorDetalle" class="tarjeta"></div>
+
+  <button class="boton-regresar" onclick="window.close()">Regresar</button>
+
+  <script>
+    const parametros = new URLSearchParams(window.location.search);
+
+    const tipo = parametros.get("tipo");
+    const nombre = parametros.get("nombre");
+    const hex = parametros.get("hex");
+    const r = parametros.get("r");
+    const g = parametros.get("g");
+    const b = parametros.get("b");
+
+    const contenedor = document.getElementById("contenedorDetalle");
+
+    if (tipo === "color") {
+      contenedor.innerHTML = `
+        <h2>${nombre || "Sin nombre"}</h2>
+        <div style="height:120px; background:#${hex}; border-radius:8px; margin:15px 0;"></div>
+        <p><strong>HEX:</strong> #${hex}</p>
+        <p><strong>RGB:</strong> ${r}, ${g}, ${b}</p>
+      `;
+    }
+
+    if (tipo === "paleta") {
+      contenedor.innerHTML = `
+        <h2>${nombre || "Paleta"}</h2>
+        <div style="height:120px; background:#${hex}; border-radius:8px; margin:15px 0;"></div>
+        <p><strong>Color seleccionado:</strong> #${hex}</p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
